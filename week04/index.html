@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ฟอร์มรับสมัครนักศึกษา</title>
+  <!-- Bootstrap 5 CDN สำหรับระบบ Grid (.row, col-*) และสีข้อความ -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      background-color: #f8f9fa;
+      padding: 2rem 0;
+    }
+    .form-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #86b7fe;
+      padding: 1.5rem 2rem;
+    }
+    .form-label {
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <form action="#" method="post" enctype="multipart/form-data">
+      <!-- Row 1: คณะ / สาขาที่ต้องการสมัคร (1 ช่อง) -->
+      <div class="row mb-3">
+        <div class="col-12">
+          <label for="faculty" class="form-label">
+            คณะ / สาขาที่ต้องการสมัคร <span class="text-danger">*</span>
+          </label>
+          <select id="faculty" name="faculty" class="form-select" required>
+            <option value="" selected disabled>เลือก...</option>
+            <option value="cs">คณะวิทยาศาสตร์ สาขาวิทยาการคอมพิวเตอร์</option>
+            <option value="it">คณะเทคโนโลยีสารสนเทศ สาขาเทคโนโลยีสารสนเทศ</option>
+            <option value="eng">คณะวิศวกรรมศาสตร์ สาขาวิศวกรรมคอมพิวเตอร์</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Row 2: สัญชาติ, เพศ (2 ช่อง) -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label for="nationality" class="form-label">
+            สัญชาติ <span class="text-danger">*</span>
+          </label>
+          <select id="nationality" name="nationality" class="form-select" required>
+            <option value="" selected disabled>เลือก...</option>
+            <option value="thai">ไทย</option>
+            <option value="other">อื่นๆ</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label for="gender" class="form-label">
+            เพศ <span class="text-danger">*</span>
+          </label>
+          <select id="gender" name="gender" class="form-select" required>
+            <option value="" selected disabled>เลือก...</option>
+            <option value="male">ชาย</option>
+            <option value="female">หญิง</option>
+            <option value="other">ไม่ระบุ</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Row 3: คำนำหน้าชื่อ, ชื่อ, นามสกุล, บัตรประชาชน, เบอร์โทรศัพท์ (5 ช่อง) -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-2">
+          <label for="prefix" class="form-label">
+            คำนำหน้าชื่อ <span class="text-danger">*</span>
+            <span class="text-danger">(ชื่อเต็ม)</span>
+          </label>
+          <input
+            type="text"
+            id="prefix"
+            name="prefix"
+            class="form-control"
+            placeholder="เช่น นาย, นางสาว"
+            required
+          />
+        </div>
+        <div class="col-md-2">
+          <label for="firstName" class="form-label">
+            ชื่อ <span class="text-danger">*</span>
+          </label>
+          <input
+            type="text"
+            id="firstName"
+            name="firstName"
+            class="form-control"
+            required
+          />
+        </div>
+        <div class="col-md-3">
+          <label for="lastName" class="form-label">
+            นามสกุล <span class="text-danger">*</span>
+          </label>
+          <input
+            type="text"
+            id="lastName"
+            name="lastName"
+            class="form-control"
+            required
+          />
+        </div>
+        <div class="col-md-2">
+          <label for="idCard" class="form-label">
+            บัตรประชาชน <span class="text-danger">*</span>
+          </label>
+          <input
+            type="text"
+            id="idCard"
+            name="idCard"
+            class="form-control"
+            maxlength="13"
+            required
+          />
+        </div>
+        <div class="col-md-3">
+          <label for="phone" class="form-label">
+            เบอร์โทรศัพท์ <span class="text-danger">*</span>
+          </label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            class="form-control"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- Row 4: ID Line, Facebook, อีเมล (3 ช่อง) -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <label for="lineId" class="form-label">ID Line (ถ้ามี)</label>
+          <input type="text" id="lineId" name="lineId" class="form-control" />
+        </div>
+        <div class="col-md-4">
+          <label for="facebook" class="form-label">Facebook (ถ้ามี)</label>
+          <input type="text" id="facebook" name="facebook" class="form-control" />
+        </div>
+        <div class="col-md-4">
+          <label for="email" class="form-label">อีเมล</label>
+          <input type="email" id="email" name="email" class="form-control" />
+        </div>
+      </div>
+
+      <!-- Row 5: วุฒิการศึกษา, ชื่อสถานศึกษาเดิม, จังหวัด (3 ช่อง) -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-3">
+          <label for="educationLevel" class="form-label">
+            วุฒิการศึกษา <span class="text-danger">*</span>
+          </label>
+          <select id="educationLevel" name="educationLevel" class="form-select" required>
+            <option value="" selected disabled>เลือก...</option>
+            <option value="m6">ม.6</option>
+            <option value="pvc">ปวช.</option>
+            <option value="pvs">ปวส.</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label for="previousSchool" class="form-label">
+            ชื่อสถานศึกษาเดิม <span class="text-danger">*</span>
+          </label>
+          <input
+            type="text"
+            id="previousSchool"
+            name="previousSchool"
+            class="form-control"
+            required
+          />
+        </div>
+        <div class="col-md-3">
+          <label for="province" class="form-label">
+            จังหวัด <span class="text-danger">*</span>
+          </label>
+          <select id="province" name="province" class="form-select" required>
+            <option value="" selected disabled>เลือก...</option>
+            <option value="bkk">กรุงเทพมหานคร</option>
+            <option value="pathum">ปทุมธานี</option>
+            <option value="nonthaburi">นนทบุรี</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Row 6: สาขาวิชาที่เรียนจบ, ผลการเรียนเฉลี่ย (GPAX) (2 ช่อง) -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label for="major" class="form-label">
+            สาขาวิชาที่เรียนจบ <span class="text-danger">*</span>
+          </label>
+          <input type="text" id="major" name="major" class="form-control" required />
+        </div>
+        <div class="col-md-6">
+          <label for="gpax" class="form-label">
+            ผลการเรียนเฉลี่ย (GPAX) <span class="text-danger">*</span>
+          </label>
+          <input
+            type="number"
+            id="gpax"
+            name="gpax"
+            class="form-control"
+            step="0.01"
+            min="0.00"
+            max="4.00"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- Row 7: มีความต้องการกู้ยืมเพื่อการศึกษา (1 ช่อง) -->
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="loanNeed" class="form-label">
+            มีความต้องการกู้ยืมเพื่อการศึกษา <span class="text-danger">*</span>
+          </label>
+          <select id="loanNeed" name="loanNeed" class="form-select" required>
+            <option value="" selected disabled>เลือก...</option>
+            <option value="yes">ต้องการกู้ยืม (กยศ.)</option>
+            <option value="no">ไม่ต้องการกู้ยืม</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Row 8: เอกสารแนบ (แฟ้มสะสมผลงาน) (1 ช่อง) -->
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <label for="portfolio" class="form-label">
+            เอกสารแนบ <span class="text-danger">(แฟ้มสะสมผลงาน)</span>
+          </label>
+          <input
+            type="file"
+            id="portfolio"
+            name="portfolio"
+            class="form-control"
+          />
+        </div>
+      </div>
+
+      <!-- Row 9: ปุ่มยืนยัน และ ปุ่มยกเลิก -->
+      <div class="row">
+        <div class="col-12 d-flex justify-content-center gap-2">
+          <button type="submit" class="btn btn-success px-4">ยืนยัน</button>
+          <button type="reset" class="btn btn-danger px-4">ยกเลิก</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
